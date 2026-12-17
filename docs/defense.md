@@ -107,3 +107,6 @@ non-programmers needed to tune the YAML.
 - The LLM critic is the same small model as the drafter, so they can share a blind spot.
 - Prompts tell the model to ignore instructions inside a petition. That lowers the risk of prompt
   injection and does not remove it. The human pause is the real control.
+- `granite4:3b` can ignore a reviewer's feedback. In runs `lg-900a13c7` and `cr-8a94798a` a reject asked
+  for the remaining credits to be mentioned, and neither new memo did so. The feedback does reach
+  the prompt (the tests check this). Use `edit` when exact wording matters.
