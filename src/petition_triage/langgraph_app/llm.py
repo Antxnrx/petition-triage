@@ -1,5 +1,6 @@
 """Ollama access with tagged, traced, schema-constrained calls."""
 
+import json
 import time
 from typing import TypeVar
 
@@ -45,6 +46,12 @@ class TraceCallback(BaseCallbackHandler):
 
 
 def ask(schema: type[T], system: str, user: str, *, tags: list[str], **metadata) -> T:
+    """Ask for `schema`, and show it to the model as well as enforcing it.
+
+    Ollama's schema mode only restricts which tokens can come out. The model never sees
+    the field descriptions unless the prompt contains them.
+    """
+    system += "\n\nReply with JSON matching this schema:\n" + json.dumps(schema.model_json_schema())
     llm = ChatOllama(model=MODEL, base_url=OLLAMA_URL, temperature=0, num_predict=600)
     structured = llm.with_structured_output(schema, method="json_schema")
     return structured.invoke(
