@@ -29,6 +29,4 @@ packages = ["src/petition_triage"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["live: needs a running Ollama with the configured model"]
-addopts = "-m 'not live'"
 filterwarnings = ["ignore::DeprecationWarning:crewai.*"]
