@@ -1,0 +1,14 @@
+[
+  {"id": "ed-hospital", "type": "exam_deferral", "action": "APPROVE", "file": "exam_deferral_approve.txt"},
+  {"id": "ed-no-evidence", "type": "exam_deferral", "action": "REQUEST_INFO", "file": "exam_deferral_missing_evidence.txt"},
+  {"id": "ct-low-grade", "type": "credit_transfer", "action": "DENY", "file": "credit_transfer_deny.txt"},
+  {"id": "ld-workload", "type": "late_course_drop", "action": "DENY", "file": "late_course_drop_deny.txt"},
+  {"id": "ed-travel", "type": "exam_deferral", "action": "DENY", "text": "My family has booked a trip to Goa and the flights are on the same day as my Physics exam next week. The tickets are not refundable. Could I take the exam after I return? I have attached the tickets."},
+  {"id": "ed-sport", "type": "exam_deferral", "action": "APPROVE", "text": "I played for the university at the national inter-university hockey championship on the day of my Statistics exam. The official letter from the sports director is attached. I request another date for the exam."},
+  {"id": "ct-good", "type": "credit_transfer", "action": "APPROVE", "text": "I completed Linear Algebra at Westbrook University, which is accredited, last summer with an A grade. The department confirmed 90 percent syllabus overlap with MA201. My official transcript and the syllabus are attached. Please transfer the credits."},
+  {"id": "ct-no-transcript", "type": "credit_transfer", "action": "REQUEST_INFO", "text": "I took Microeconomics at an accredited college last year and got an A. The overlap with EC101 is around 80 percent. I have attached the syllabus, but my official transcript has not arrived yet so it is not attached."},
+  {"id": "ct-low-overlap", "type": "credit_transfer", "action": "DENY", "text": "Please give me credit for Web Design, which I passed with an A at Lakeside University (accredited) last year, in place of CS310 Software Engineering. The syllabus overlap was assessed at 40 percent. Transcript and syllabus are attached."},
+  {"id": "ld-family", "type": "late_course_drop", "action": "APPROVE", "text": "Two weeks after the drop deadline my father had a stroke and I have been looking after him. I need to drop Thermodynamics. The hospital records are attached and my advisor has signed the form. I will still have 15 credits."},
+  {"id": "ld-no-signature", "type": "late_course_drop", "action": "REQUEST_INFO", "text": "After the drop deadline I was diagnosed with severe anaemia and I must leave Organic Chemistry. The medical report is attached. My advisor is away, so the form is not signed. I will have 14 credits left."},
+  {"id": "ld-credits", "type": "late_course_drop", "action": "DENY", "text": "I had surgery after the drop deadline and want to drop Signals and Systems. The medical report is attached and my advisor has signed. Dropping it would leave me with 9 credits."}
+]
