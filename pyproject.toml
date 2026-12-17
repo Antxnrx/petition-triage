@@ -31,3 +31,4 @@ packages = ["src/petition_triage"]
 testpaths = ["tests"]
 markers = ["live: needs a running Ollama with the configured model"]
 addopts = "-m 'not live'"
+filterwarnings = ["ignore::DeprecationWarning:crewai.*"]
