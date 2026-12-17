@@ -1,0 +1,72 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	classify(classify)
+	human_review(human_review)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> classify;
+	classify -.-> credit_transfer\3a__start__;
+	classify -.-> exam_deferral\3a__start__;
+	classify -.-> late_course_drop\3a__start__;
+	credit_transfer\3a__end__ --> human_review;
+	exam_deferral\3a__end__ --> human_review;
+	finalize -.-> __end__;
+	finalize -.-> human_review;
+	human_review -.-> credit_transfer\3a__start__;
+	human_review -.-> exam_deferral\3a__start__;
+	human_review -.-> finalize;
+	human_review -.-> late_course_drop\3a__start__;
+	late_course_drop\3a__end__ --> human_review;
+	subgraph exam_deferral
+	exam_deferral\3a__start__(<p>__start__</p>)
+	exam_deferral\3adraft(draft)
+	exam_deferral\3arule_check(rule_check)
+	exam_deferral\3asubstance_check(substance_check)
+	exam_deferral\3averdict(verdict)
+	exam_deferral\3a__end__(<p>__end__</p>)
+	exam_deferral\3a__start__ --> exam_deferral\3adraft;
+	exam_deferral\3adraft --> exam_deferral\3arule_check;
+	exam_deferral\3adraft --> exam_deferral\3asubstance_check;
+	exam_deferral\3arule_check --> exam_deferral\3averdict;
+	exam_deferral\3asubstance_check --> exam_deferral\3averdict;
+	exam_deferral\3averdict -.-> exam_deferral\3a__end__;
+	exam_deferral\3averdict -.-> exam_deferral\3adraft;
+	end
+	subgraph credit_transfer
+	credit_transfer\3a__start__(<p>__start__</p>)
+	credit_transfer\3adraft(draft)
+	credit_transfer\3arule_check(rule_check)
+	credit_transfer\3asubstance_check(substance_check)
+	credit_transfer\3averdict(verdict)
+	credit_transfer\3a__end__(<p>__end__</p>)
+	credit_transfer\3a__start__ --> credit_transfer\3adraft;
+	credit_transfer\3adraft --> credit_transfer\3arule_check;
+	credit_transfer\3adraft --> credit_transfer\3asubstance_check;
+	credit_transfer\3arule_check --> credit_transfer\3averdict;
+	credit_transfer\3asubstance_check --> credit_transfer\3averdict;
+	credit_transfer\3averdict -.-> credit_transfer\3a__end__;
+	credit_transfer\3averdict -.-> credit_transfer\3adraft;
+	end
+	subgraph late_course_drop
+	late_course_drop\3a__start__(<p>__start__</p>)
+	late_course_drop\3adraft(draft)
+	late_course_drop\3arule_check(rule_check)
+	late_course_drop\3asubstance_check(substance_check)
+	late_course_drop\3averdict(verdict)
+	late_course_drop\3a__end__(<p>__end__</p>)
+	late_course_drop\3a__start__ --> late_course_drop\3adraft;
+	late_course_drop\3adraft --> late_course_drop\3arule_check;
+	late_course_drop\3adraft --> late_course_drop\3asubstance_check;
+	late_course_drop\3arule_check --> late_course_drop\3averdict;
+	late_course_drop\3asubstance_check --> late_course_drop\3averdict;
+	late_course_drop\3averdict -.-> late_course_drop\3a__end__;
+	late_course_drop\3averdict -.-> late_course_drop\3adraft;
+	end
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
