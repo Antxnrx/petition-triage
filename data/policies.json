@@ -1,0 +1,31 @@
+{
+  "exam_deferral": {
+    "title": "Exam Deferral",
+    "rules": [
+      {"id": "ED-1", "actions": ["APPROVE"], "text": "Approve when the student was medically unfit or bereaved on the exam date, attached documentary evidence, and filed within 5 working days of the exam."},
+      {"id": "ED-2", "actions": ["APPROVE"], "text": "Approve when the student represented the university at a sanctioned event on the exam date and attached the official letter."},
+      {"id": "ED-3", "actions": ["DENY"], "text": "Deny when the reason is personal travel, paid work, or insufficient preparation."},
+      {"id": "ED-4", "actions": ["REQUEST_INFO"], "text": "Request information when the reason is potentially valid (illness, bereavement, sanctioned event) but no documentary evidence is attached."},
+      {"id": "ED-5", "actions": ["DENY"], "text": "Deny when the petition was filed more than 5 working days after the exam."}
+    ]
+  },
+  "credit_transfer": {
+    "title": "Credit Transfer",
+    "rules": [
+      {"id": "CT-1", "actions": ["APPROVE"], "text": "Approve when the course was taken at an accredited institution, the grade is B or higher, the syllabus overlap is at least 70 percent, and the transcript and syllabus are attached."},
+      {"id": "CT-2", "actions": ["DENY"], "text": "Deny when the grade earned is below B."},
+      {"id": "CT-3", "actions": ["DENY"], "text": "Deny when the syllabus overlap is below 70 percent."},
+      {"id": "CT-4", "actions": ["REQUEST_INFO"], "text": "Request information when the official transcript or the course syllabus is not attached."},
+      {"id": "CT-5", "actions": ["DENY"], "text": "Deny when the course was completed more than 5 years ago."}
+    ]
+  },
+  "late_course_drop": {
+    "title": "Late Course Drop",
+    "rules": [
+      {"id": "LD-1", "actions": ["APPROVE"], "text": "Approve when a serious medical or family circumstance arose after the drop deadline, evidence and the advisor's signature are attached, and the student keeps at least 12 credits."},
+      {"id": "LD-2", "actions": ["DENY"], "text": "Deny when the reason is only poor grades, workload, or loss of interest."},
+      {"id": "LD-3", "actions": ["DENY"], "text": "Deny when dropping the course would leave the student with fewer than 12 credits."},
+      {"id": "LD-4", "actions": ["REQUEST_INFO"], "text": "Request information when a serious circumstance is claimed but the evidence or the advisor's signature is missing."}
+    ]
+  }
+}
