@@ -72,6 +72,26 @@ with rule findings only, because the critic never ran. LangGraph delivers both k
 - **Templating.** CrewAI fills `{placeholders}` one after another, so a petition containing
   `{rules}` had the rulebook expanded inside it. We fill the YAML template ourselves in one pass.
 
+- **Prompt content.** CrewAI adds the output schema to the prompt for us. In LangGraph we had to do
+  it ourselves, and until we did, decisions were much worse (failure 6 in
+  [failure-traces.md](failure-traces.md)).
+
+## What the model gets right
+
+`scripts/evaluate.py` on `granite4:3b`, 12 labelled petitions, one run per engine:
+
+| | LangGraph | CrewAI |
+| --- | --- | --- |
+| Routed to the right specialist | 12/12 | 12/12 |
+| Right action in the draft | 9/12 | 9/12 |
+| Wrong drafts flagged to the reviewer | 0/3 | 2/3 |
+
+Both miss the same three: a personal trip treated as missing evidence, a missing transcript, and a
+missing advisor signature. With 12 cases, the last row is too small to rank the engines.
+
+The LLM critic is the weakest part. It also objected to several correct drafts. So "no unresolved
+issues" does not mean a draft is right, and the reviewer has to read every petition.
+
 ## Which one we would choose
 
 LangGraph for this problem. The hard parts are control flow: a shared cap, a pause that lasts

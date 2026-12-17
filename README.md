@@ -49,11 +49,23 @@ uv run pytest
 The tests run offline. They use the real LangGraph and CrewAI engines with scripted model
 replies, and every behaviour test runs on both.
 
+To score the drafts on the real model against 12 labelled petitions (about 3 minutes per engine on
+an M4):
+
+```bash
+uv run python scripts/evaluate.py langgraph
+uv run python scripts/evaluate.py crewai
+```
+
+With `granite4:3b`, both engines route 12/12 correctly and draft the right action for 9/12. Expect
+wrong drafts: the reviewer is there to catch them.
+
 ## Layout
 
 ```
 data/policies.json     the rules, and the actions each rule supports
 data/petitions/        sample petitions
+data/eval.json         labelled petitions for scoring
 src/petition_triage/
   common/              schemas, deterministic checks, tracing (shared by both engines)
   langgraph_app/       state, specialist subgraph, parent graph, SQLite checkpointer
