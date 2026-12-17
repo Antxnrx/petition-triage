@@ -4,7 +4,7 @@ Failures found while building this, how each was traced, and the line that fixes
 
 ## 1. A weak model never produces a valid draft
 
-Run on `llama3.2:1b`, LangGraph, `exam_deferral_approve.txt`. Shortened from
+Run on `llama3.2:1b` (before fix 6 below), LangGraph, `exam_deferral_approve.txt`. Shortened from
 `petition trace lg-a0f4949c`:
 
 ```
@@ -67,6 +67,18 @@ student was replaced by the real rulebook.
 LangGraph keeps the accepted review in its checkpoint and continues from the `draft` node.
 CrewAI has already cleared the pending review, so `crewai_app/runner.py` writes it back and the reviewer
 submits again.
+
+## 6. Right control flow, wrong decisions
+
+**Symptom:** every scripted test passed, but on `granite4:3b` LangGraph approved a transfer with a
+C+ grade. On the 12 labelled petitions it got 5 actions right, and CrewAI got 9 with the same
+model and rules.
+**Cause:** Ollama's schema mode restricts which tokens can come out, but the model is never shown the
+field descriptions. CrewAI writes the schema into the prompt. Our LangGraph call did not.
+**Fix:** `ask` in `langgraph_app/llm.py` adds the schema to the prompt. With only that change,
+LangGraph went from 5 to 9 of 12.
+**Lesson:** scripted tests prove the orchestration. Only a labelled run on the real model says
+anything about the decisions.
 
 ## Where to look
 
