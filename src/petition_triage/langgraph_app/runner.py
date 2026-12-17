@@ -67,7 +67,13 @@ def start(run_id: str, petition_text: str) -> RunResult:
 def resume(run_id: str, review: ReviewDecision) -> RunResult:
     with _graph() as graph:
         config = _config(run_id)
-        if not graph.get_state(config).interrupts:
+        snapshot = graph.get_state(config)
+        if snapshot.interrupts:
+            graph.invoke(Command(resume=review.model_dump(mode="json")), config)
+        elif snapshot.next:
+            # The last review was accepted but a later node crashed. Continue from
+            # the failed node; that review is already in the checkpoint.
+            graph.invoke(None, config)
+        else:
             raise NotPaused(run_id)
-        graph.invoke(Command(resume=review.model_dump(mode="json")), config)
         return _result(graph, config, run_id)
